@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GPT-5.4 / GPT-5.5 API 토큰 비용 계산기. 사용한 토큰 수와 모델 비율을 입력하면 비용을 실시간으로 계산합니다.">
+  <title>토큰 비용 계산기 — GPT-5.4 / GPT-5.5</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🔢</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Header -->
+    <header class="header">
+      <span class="header__icon">🔢</span>
+      <h1 class="header__title">토큰 비용 계산기</h1>
+      <p class="header__subtitle">GPT-5.4 / GPT-5.5 API 비용을 계산하세요</p>
+    </header>
+
+    <!-- Token Input -->
+    <section class="card" id="inputCard">
+      <div class="card__label">총 사용 토큰 수</div>
+      <div class="token-input-wrapper">
+        <input
+          type="text"
+          id="tokenInput"
+          class="token-input"
+          placeholder="144.2"
+          inputmode="decimal"
+          autocomplete="off"
+        >
+        <span class="token-input-unit">억 토큰</span>
+      </div>
+    </section>
+
+    <!-- Ratio Slider -->
+    <section class="card" id="ratioCard">
+      <div class="card__label">모델 사용 비율</div>
+      <div class="slider-section">
+        <div class="slider-labels">
+          <span class="slider-label slider-label--54">
+            GPT-5.4&ensp;<span class="slider-label__pct" id="pct54">50%</span>
+          </span>
+          <span class="slider-label slider-label--55">
+            <span class="slider-label__pct" id="pct55">50%</span>&ensp;GPT-5.5
+          </span>
+        </div>
+        <div class="slider-track">
+          <div class="slider-fill">
+            <div class="slider-fill__left" id="sliderFillLeft" style="width:50%"></div>
+            <div class="slider-fill__right" id="sliderFillRight" style="width:50%"></div>
+          </div>
+          <input
+            type="range"
+            id="ratioSlider"
+            class="slider"
+            min="0"
+            max="100"
+            value="50"
+            step="1"
+          >
+        </div>
+        <div class="presets">
+          <button class="preset-btn preset-btn--54" data-ratio="0">5.4 only</button>
+          <button class="preset-btn preset-btn--mix" data-ratio="50">50 : 50</button>
+          <button class="preset-btn preset-btn--55" data-ratio="100">5.5 only</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Result Cards -->
+    <div class="results">
+      <div class="result-card result-card--54">
+        <div class="result-card__model">GPT-5.4</div>
+        <div class="result-card__tokens">사용 토큰</div>
+        <div class="result-card__tokens-value" id="tokens54">72.1억</div>
+        <div class="result-card__cost-label">비용</div>
+        <div class="result-card__cost" id="cost54">₩5,441만</div>
+      </div>
+      <div class="result-card result-card--55">
+        <div class="result-card__model">GPT-5.5</div>
+        <div class="result-card__tokens">사용 토큰</div>
+        <div class="result-card__tokens-value" id="tokens55">72.1억</div>
+        <div class="result-card__cost-label">비용</div>
+        <div class="result-card__cost" id="cost55">₩10,860만</div>
+      </div>
+    </div>
+
+    <!-- Total -->
+    <div class="total-card">
+      <div class="total-card__label">총 비용</div>
+      <div class="total-card__amount" id="totalKRW">₩1.63억</div>
+      <div class="total-card__usd" id="totalUSD">($108,103)</div>
+    </div>
+
+    <!-- Info -->
+    <footer class="info">
+      <div class="info__title">📌 계산 기준</div>
+      <div class="info__grid">
+        <div class="info__item">
+          <span class="info__key">환율</span>
+          <span class="info__value">$1 = ₩1,507.42</span>
+        </div>
+        <div class="info__item">
+          <span class="info__key">입출력 비율</span>
+          <span class="info__value">입력 80% / 출력 20%</span>
+        </div>
+        <div class="info__item">
+          <span class="info__key">GPT-5.4</span>
+          <span class="info__value">₩75.4만/억토큰</span>
+        </div>
+        <div class="info__item">
+          <span class="info__key">GPT-5.5</span>
+          <span class="info__value">₩150.7만/억토큰</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
